@@ -1,0 +1,176 @@
+:root {
+  --bg: #dafcff;
+  --card: #5b3f2f;
+  --btn: #5b3f2f;
+  --btn-hover: #4c3326;
+  --text: #21343a;
+  --accent: #0c8fb5;
+  --radius: 18px;
+  --gap: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 18px 14px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+}
+
+.header {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #183033;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border-radius: 28px;
+  background: var(--btn);
+  color: white;
+  text-align: center;
+  border: none;
+  font-size: 16px;
+  margin-top: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: var(--btn-hover);
+}
+
+.btn.small {
+  width: auto;
+  padding: 8px 12px;
+  border-radius: 14px;
+  font-size: 14px;
+}
+
+.input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #e6e6e6;
+  margin-top: 8px;
+  background: white;
+}
+
+.menu-link {
+  display: block;
+  padding: 12px;
+  border-radius: 12px;
+  background: #fff;
+  text-decoration: none;
+  color: var(--text);
+  margin: 8px 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,.04);
+  text-align: center;
+  transition: background 0.2s;
+}
+
+.menu-link:hover {
+  background: #f8f8f8;
+}
+
+.menu-link.disabled {
+  background: #f0f0f0;
+  color: #999;
+  pointer-events: none;
+}
+
+.footer-small {
+  font-size: 12px;
+  color: #446;
+  margin-top: 8px;
+  text-align: center;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.points-badge {
+  background: #fff;
+  padding: 8px 12px;
+  border-radius: 18px;
+  display: inline-block;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.photo-square {
+  width: 92%;
+  height: 36vh;
+  background: var(--card);
+  border-radius: 18px;
+  margin: 10px auto;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  text-align: center;
+  padding: 10px;
+}
+
+.big-map {
+  width: 100%;
+  height: 55vh;
+  background: var(--card);
+  border-radius: 28px;
+  padding: 12px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  color: white;
+  font-size: 22px;
+}
+
+.point-link {
+  margin-right: 6px;
+  background: #6a4b3b;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.achievement {
+  width: 45%;
+  background: var(--card);
+  border-radius: 14px;
+  color: white;
+  text-align: center;
+  padding: 20px 4px;
+  font-size: 13px;
+}
+
+@media (max-width: 420px) {
+  .container {
+    padding: 12px;
+  }
+}

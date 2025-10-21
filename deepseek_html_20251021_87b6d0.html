@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MemoryMap — Главное меню</title>
+<link rel="stylesheet" href="styles/common.css">
+</head>
+<body>
+<div class="container">
+  <!-- Верхняя панель -->
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <div>
+      <strong style="font-size: 18px;">MemoryMap</strong>
+      <div class="small-note" style="font-size:13px;color:#196b79;">Исторические прогулки</div>
+    </div>
+    <div style="text-align:right">
+      <div class="points-badge">Баллы: <span id="points">0</span></div>
+      <button class="btn small" id="gotoProfile" style="margin-top:6px;">Мой профиль</button>
+    </div>
+  </div>
+
+  <!-- Список маршрутов -->
+  <div class="card">
+    <div class="header">Маршруты</div>
+    <a class="menu-link" id="btnPushkinskaya" href="#">Прогулка по Пушкинской</a>
+    <div class="menu-link disabled">Прогулка по Шаумяна (скоро)</div>
+    <div class="menu-link disabled">Прогулка по Станиславского (скоро)</div>
+    <div class="menu-link disabled">Садовая + Ворошиловский пр. (скоро)</div>
+  </div>
+
+  <!-- Кнопка выхода -->
+  <div style="margin-top:10px">
+    <button class="btn small" id="btnLogout" style="background:#a63e2a">Выйти из аккаунта</button>
+  </div>
+
+  <div class="footer-small">Нажми «Прогулка по Пушкинской», чтобы открыть карту маршрута.</div>
+</div>
+
+<script src="js/common.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Проверка авторизации
+    if (!requireAuth()) return;
+    
+    // Обновление баллов
+    updatePointsDisplay();
+    document.getElementById('points').textContent = updatePointsDisplay();
+
+    // Навигация
+    document.getElementById('btnPushkinskaya').addEventListener('click', function() {
+        window.location.href = 'map.html?route=pushkinskaya';
+    });
+    
+    document.getElementById('gotoProfile').addEventListener('click', function() {
+        window.location.href = 'profile.html';
+    });
+    
+    document.getElementById('btnLogout').addEventListener('click', function() {
+        localStorage.removeItem('mm_currentUser');
+        alert('Вы вышли из аккаунта');
+        window.location.href = 'login.html';
+    });
+});
+</script>
+</body>
+</html>

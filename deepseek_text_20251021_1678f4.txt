@@ -1,0 +1,12 @@
+memorymap/
+├── index.html (главная страница входа)
+├── login.html
+├── register.html
+├── forgot.html
+├── main.html
+├── map.html
+├── object.html
+├── profile.html
+├── reward.html
+└── styles/
+    └── common.css (общие стили)

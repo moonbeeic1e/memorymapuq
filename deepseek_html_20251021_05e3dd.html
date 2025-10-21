@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MemoryMap — Регистрация</title>
+<link rel="stylesheet" href="styles/common.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">MemoryMap — Регистрация</div>
+    <div class="card">
+      <form id="regForm">
+        <label>Имя (опционально)</label>
+        <input id="regName" class="input" type="text" placeholder="Иван Иванов">
+        <label>Email</label>
+        <input id="regEmail" class="input" type="email" required placeholder="example@mail.ru">
+        <label>Пароль</label>
+        <input id="regPass" class="input" type="password" required placeholder="Придумайте пароль">
+        <button class="btn" type="submit">Создать аккаунт</button>
+      </form>
+      <div style="font-size:13px;color:#196b79;margin-top:8px">Пароль хранится локально (демо).</div>
+    </div>
+    <div class="footer-small center">
+      <a href="login.html">Уже есть аккаунт? Войти</a><br>
+      <a href="index.html">← На главную</a>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+      // Редирект если уже авторизован
+      if (redirectIfAuthenticated()) return;
+
+      const form = document.getElementById('regForm');
+      form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const email = document.getElementById('regEmail').value.trim();
+          const pass = document.getElementById('regPass').value;
+          const name = document.getElementById('regName').value.trim();
+          
+          if (!email || !pass) {
+              return alert('Введите email и пароль');
+          }
+          
+          const ok = createUser(email, pass, name);
+          if (!ok) return alert('Пользователь уже существует');
+          
+          localStorage.setItem('mm_currentUser', email);
+          alert('Аккаунт успешно создан!');
+          window.location.href = 'main.html';
+      });
+  });
+  </script>
+</body>
+</html>

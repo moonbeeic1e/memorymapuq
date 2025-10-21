@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MemoryMap — Восстановление</title>
+<link rel="stylesheet" href="styles/common.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">Восстановление пароля</div>
+    <div class="card">
+      <form id="forgotForm">
+        <label>Введите email</label>
+        <input id="forgotEmail" class="input" type="email" required placeholder="example@mail.ru">
+        <button class="btn" type="submit">Отправить (имитация)</button>
+      </form>
+    </div>
+    <div class="footer-small center">
+      <a href="login.html">Вернуться на вход</a><br>
+      <a href="index.html">← На главную</a>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('forgotForm');
+      form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const email = document.getElementById('forgotEmail').value.trim();
+          const users = getUsers();
+          
+          if (!users[email]) {
+              return alert('Пользователь не найден');
+          }
+          
+          alert('Письмо с инструкциями (имитация). Пароль: ' + users[email].password);
+          window.location.href = 'login.html';
+      });
+  });
+  </script>
+</body>
+</html>

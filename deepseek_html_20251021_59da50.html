@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MemoryMap — Награда</title>
+<link rel="stylesheet" href="styles/common.css">
+</head>
+<body>
+<div class="container">
+  <div class="header" style="margin-bottom:10px; text-align: center;">Прогулка по Пушкинской</div>
+  <div class="photo-square" style="height: 220px; font-size: 24px;">+ 10 баллов</div>
+
+  <div class="card">
+    <p style="font-size:14px;line-height:1.5;margin-top:14px;text-align:left;">
+      Ты справился на отлично! Теперь ты в полной мере владеешь знаниями об истории Пушкинской улицы и с лёгкостью можешь поделиться ими с друзьями, близкими или даже удивить случайных прохожих. Настало время открыть для себя и другие удивительные уголки Ростова-на-Дону!
+    </p>
+  </div>
+
+  <button class="btn" id="btnExplore">Идём гулять!</button>
+  <button class="btn" id="btnCert" style="margin-top:10px; background: #196b79;">Скачать сертификат</button>
+  <a href="profile.html" class="menu-link" style="margin-top:10px;">В личный кабинет</a>
+</div>
+
+<script src="js/common.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Проверка авторизации
+    if (!requireAuth()) return;
+    
+    document.getElementById('btnExplore').addEventListener('click', function() {
+        window.location.href = 'main.html';
+    });
+    
+    document.getElementById('btnCert').addEventListener('click', function() {
+        alert('Сертификат пока в разработке. Здесь появится загрузка PDF!');
+    });
+});
+</script>
+</body>
+</html>

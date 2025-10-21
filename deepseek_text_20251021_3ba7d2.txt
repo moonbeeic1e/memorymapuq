@@ -1,0 +1,13 @@
+index.html (главная)
+    ↓
+login.html → register.html / forgot.html
+    ↓
+main.html (главное меню)
+    ↓
+map.html (карта маршрута)
+    ↓
+object.html (точка маршрута)
+    ↓
+reward.html (награда)
+    ↓
+profile.html (личный кабинет)

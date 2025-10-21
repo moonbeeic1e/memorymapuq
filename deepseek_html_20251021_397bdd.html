@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MemoryMap — Точка</title>
+<link rel="stylesheet" href="styles/common.css">
+</head>
+<body>
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div class="header">Прогулка по Пушкинской</div>
+      <div style="background:#fff;padding:8px 12px;border-radius:18px">Баллы: <span data-user-points>0</span></div>
+    </div>
+
+    <div id="photoBox" class="photo-square">Фото объекта</div>
+
+    <div class="card">
+      <div style="font-size:13px;color:#777">Точка <span id="pointId">1</span></div>
+      <p id="desc" style="margin-top:8px;color:#196b79;font-size:14px"></p>
+      <div style="text-align:right"><a href="#" style="color:#196b79;text-decoration:none">подробнее</a></div>
+
+      <div style="margin-top:12px">
+        <button id="btnArchive" class="btn small">посмотреть архив</button>
+        <button id="btnAddMemory" class="btn small">добавить воспоминание</button>
+
+        <div id="memoryFormWrap" style="display:none;margin-top:10px">
+          <form id="memoryForm">
+            <textarea id="memoryText" class="input" rows="4" placeholder="Ваше воспоминание..." required></textarea>
+            <input id="memoryFile" type="file" accept="image/*" class="input" style="padding:8px;margin-top:8px">
+            <button class="btn small" type="submit">Отправить воспоминание</button>
+          </form>
+        </div>
+
+        <button id="btnGetPoints" class="btn" style="margin-top:10px">Получить баллы</button>
+      </div>
+    </div>
+
+    <div style="margin-top:12px">
+      <button class="btn small" id="btnLogout" style="background:#a63e2a">Выйти</button>
+      <a class="menu-link" href="map.html" style="margin-top:8px;display:block;text-align:center">Назад к карте</a>
+      <a class="menu-link" href="main.html" style="margin-top:8px;display:block;text-align:center">На главную</a>
+    </div>
+  </div>
+
+<script src="js/common.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async function() {
+    // Проверка авторизации
+    if (!requireAuth()) return;
+    
+    // Обновление баллов
+    updatePointsDisplay();
+    
+    const params = new URLSearchParams(window.location.search);
+    const point = params.get('point') || '1';
+    document.getElementById('pointId').textContent = point;
+    document.getElementById('desc').textContent = 'Краткий исторический текст о точке ' + point + '. Здесь можно заменить на реальный контент.';
+    
+    document.getElementById('btnArchive').addEventListener('click', function() {
+        alert('Открыть архив (имитация)');
+    });
+    
+    document.getElementById('btnAddMemory').addEventListener('click', function() {
+        document.getElementById('memoryFormWrap').style.display = 'block';
+        document.getElementById('btnAddMemory').style.display = 'none';
+    });
+    
+    document.getElementById('memoryForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const text = document.getElementById('memoryText').value.trim();
+        const file = document.getElementById('memoryFile').files[0];
+        
+        if (!text) {
+            alert('Напишите воспоминание');
+            return;
+        }
+        
+        let photo = null;
+        if (file) {
+            // Имитация загрузки файла
+            photo = 'data:image/jpeg;base64,...';
+        }
+        
+        const memory = {
+            point: point,
+            text: text,
+            photo: photo
+        };
+        
+        if (addMemory(memory)) {
+            updateUserPoints(5);
+            updatePointsDisplay();
+            alert('Воспоминание сохранено (на модерацию). +5 баллов!');
+            document.getElementById('memoryFormWrap').style.display = 'none';
+            document.getElementById('btnAddMemory').style.display = 'inline-block';
+            document.getElementById('memoryForm').reset();
+        }
+    });
+    
+    document.getElementById('btnGetPoints').addEventListener('click', function() {
+        const newPoints = updateUserPoints(10);
+        updatePointsDisplay();
+        alert('+10 баллов за посещение точки! Всего баллов: ' + newPoints);
+    });
+    
+    document.getElementById('btnLogout').addEventListener('click', function() {
+        localStorage.removeItem('mm_currentUser');
+        window.location.href = 'login.html';
+    });
+});
+</script>
+</body>
+</html>

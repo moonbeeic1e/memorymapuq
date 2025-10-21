@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MemoryMap — Вход</title>
+<link rel="stylesheet" href="styles/common.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">MemoryMap — Войти</div>
+    <div class="card">
+      <form id="loginForm">
+        <label>Email</label>
+        <input id="loginEmail" class="input" type="email" required placeholder="example@mail.ru">
+        <label>Пароль</label>
+        <input id="loginPass" class="input" type="password" required placeholder="Введите пароль">
+        <button class="btn" type="submit">Войти</button>
+      </form>
+      <div class="row" style="margin-top:10px;justify-content:space-between">
+        <a class="menu-link" href="register.html">Зарегистрироваться</a>
+        <a class="menu-link" href="forgot.html">Забыли пароль</a>
+      </div>
+    </div>
+    <div class="footer-small center">
+      <a href="index.html">← На главную</a><br>
+      Демо доступ: demo@user / demo
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+      // Инициализация демо пользователя
+      initializeDemoUser();
+      
+      // Редирект если уже авторизован
+      if (redirectIfAuthenticated()) return;
+
+      const form = document.getElementById('loginForm');
+      form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const email = document.getElementById('loginEmail').value.trim();
+          const pass = document.getElementById('loginPass').value;
+          const result = loginUser(email, pass);
+          
+          if (!result.ok) {
+              alert(result.msg);
+              return;
+          }
+          
+          window.location.href = 'main.html';
+      });
+  });
+  </script>
+</body>
+</html>
